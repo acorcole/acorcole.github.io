@@ -6,7 +6,7 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            max-width: 800px;
+            max-width: 820px;
             margin: 40px auto;
             padding: 0 20px;
             line-height: 1.6;
@@ -19,7 +19,7 @@
         }
         h2 {
             color: #2c5aa0;
-            margin-top: 30px;
+            margin-top: 35px;
         }
         pre {
             background-color: #f4f4f4;
@@ -46,7 +46,7 @@
             background-color: #eee;
         }
         figure {
-            margin: 25px 0;
+            margin: 20px 0;
             text-align: center;
         }
         figure img {
@@ -57,37 +57,81 @@
         figcaption {
             font-size: 0.9em;
             color: #555;
-            margin-top: 8px;
+            margin-top: 6px;
+        }
+        .doble-foto {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .doble-foto figure {
+            flex: 1;
+            margin: 0;
         }
     </style>
 </head>
 <body>
 
     <h1>Docking molecular: Bronquitis i fàrmac natural</h1>
-    <p>En aquest treball s'ha fet una simulació de <em>docking</em> molecular per comprovar si un fàrmac d'origen natural s'uneix bé a la proteïna relacionada amb la bronquitis.</p>
+    <p>En aquest treball s'ha realitzat una simulació de <em>docking</em> molecular per comprovar si un fàrmac d'origen natural s'uneix de manera estable a la proteïna diana relacionada amb la bronquitis.</p>
 
-    <h2>1. Cerca de la proteïna i els fàrmacs</h2>
-    <p>Primer he buscat articles a <strong>Google Scholar</strong> sobre la bronquitis per saber quina proteïna diana s'utilitza en els tractaments. Vaig trobar que és el <strong>receptor adrenèrgic beta-2</strong>, que ajuda a obrir els bronquis.</p>
+    <h2>1. Cerca de la proteïna diana i els fàrmacs</h2>
+    <p>Primer he buscat articles científics a <strong>Google Scholar</strong> sobre el tractament de la bronquitis per identificar quina proteïna diana s'utilitza. Vaig trobar que és el <strong>receptor adrenèrgic beta-2</strong>, encarregat de relaxar la musculatura bronquial i obrir les vies respiratòries.</p>
     <ul>
-        <li><strong>Proteïna diana:</strong> Receptor adrenèrgic beta-2 (codi PDB: <code>2RH1</code>).</li>
-        <li><strong>Fàrmac natural:</strong> <strong>Teofil·lina</strong> (es troba a les fulles del te i té efecte broncodilatador). Codi SMILES: <code>CN1C(=O)N(C)C(=O)C2NC=NC1=2</code></li>
-        <li><strong>Fàrmac de referència (control):</strong> <strong>Salbutamol</strong> (medicament habitual per comparar el resultat). Codi SMILES: <code>CC(C)(C)NCC(C1=CC(=C(C=C1)O)CO)O</code></li>
+        <li><strong>Proteïna diana:</strong> Receptor adrenèrgic beta-2 humà (codis PDB: <code>7DHI</code> i <code>2RH1</code>).</li>
+        <li><strong>Fàrmac natural avaluat:</strong> <strong>Teofil·lina</strong> (alcaloide natural present a les fulles del te amb efecte broncodilatador). Codi SMILES: <code>CN1C(=O)N(C)C(=O)C2NC=NC1=2</code></li>
+        <li><strong>Fàrmac de referència (control):</strong> <strong>Salbutamol</strong> (broncodilatador sintètic habitual per comparar el resultat). Codi SMILES: <code>CC(C)(C)NCC(C1=CC(=C(C=C1)O)CO)O</code></li>
     </ul>
 
-    <h2>2. Passos seguits (ChimeraX i SwissDock)</h2>
-    <p><strong>Pas 1: Preparar la proteïna a ChimeraX</strong><br>
-    Vaig obrir la proteïna <code>2RH1</code> a ChimeraX i vaig fer servir aquestes ordres a la consola per netejar-la (esborrar cadenes que sobraven, aigua i el lligand original):</p>
+    <h2>2. Metodologia pas a pas (ChimeraX i SwissDock)</h2>
+
+    <p><strong>Pas 1: Obtenir i netejar la proteïna a ChimeraX</strong><br>
+    Primer vaig descarregar l'estructura <code>7DHI</code> a ChimeraX, on el receptor apareix unit a altres proteïnes auxiliars i al lligand original:</p>
+
+    <figure>
+        <img src="foto1_7dhi.png" alt="Estructura original 7DHI completa">
+        <figcaption>Figura 1: Estructura original completa (7DHI) abans de netejar les cadenes auxiliars.</figcaption>
+    </figure>
+
+    <p>Mitjançant la consola d'ordres de ChimeraX vaig eliminar les cadenes que sobraven, les molècules d'aigua i el lligand original per quedar-me només amb la proteïna diana neta (i vaig fer servir l'estructura completa <code>2RH1</code> per al càlcul). També vaig carregar la molècula del fàrmac natural (<strong>teofil·lina</strong>, PubChem <code>2153</code>) per separat:</p>
     <pre>open 2RH1
 delete ~/A
 delete solvent
 delete ligand
-addh</pre>
+addh
+open pubchem:2153</pre>
 
-    <p><strong>Pas 2: Fer el docking a SwissDock</strong><br>
-    Vaig posar la proteïna <code>2RH1</code> (cadena A) i el codi SMILES de la teofil·lina a SwissDock. Per indicar on s'havia d'unir el fàrmac, vaig centrar la caixa de cerca al forat actiu de la proteïna (coordenades <code>-35, 6, 8</code> i mida <code>20 x 20 x 20</code>).</p>
+    <div class="doble-foto">
+        <figure>
+            <img src="foto2_diana.png" alt="Proteïna diana aïllada">
+            <figcaption>Figura 2: Proteïna diana aïllada i neta.</figcaption>
+        </figure>
+        <figure>
+            <img src="foto3_teofilina.png" alt="Fàrmac natural teofil·lina">
+            <figcaption>Figura 3: Molècula 3D de la teofil·lina (fàrmac natural).</figcaption>
+        </figure>
+    </div>
 
-    <p><strong>Pas 3: Veure els enllaços a ChimeraX</strong><br>
-    Un cop acabat el càlcul, vaig descarregar els fitxers resultants, els vaig obrir a ChimeraX i vaig fer servir aquest codi per pintar la proteïna, situar el lligand al lloc actiu i veure els ponts d'hidrogen (en groc):</p>
+    <p><strong>Pas 2: Fer el càlcul de docking a SwissDock</strong><br>
+    Vaig introduir la proteïna <code>2RH1</code> (cadena A) i el codi SMILES de la teofil·lina al servidor <strong>SwissDock</strong>. Per indicar la zona d'unió, vaig centrar la caixa de cerca al forat actiu de la proteïna (coordenades <code>-35, 6, 8</code> i mida <code>20 x 20 x 20</code>). Aquestes són les captures del procés i els resultats obtinguts:</p>
+
+    <figure>
+        <img src="foto4_swissdock1.png" alt="Paràmetres i lligand a SwissDock">
+        <figcaption>Figura 4: Configuració del càlcul i estructura química de la teofil·lina a SwissDock.</figcaption>
+    </figure>
+
+    <figure>
+        <img src="foto5_swissdock2.png" alt="Visor 3D de SwissDock">
+        <figcaption>Figura 5: Visor 3D del receptor adrenèrgic beta-2 a SwissDock.</figcaption>
+    </figure>
+
+    <figure>
+        <img src="foto6_swissdock3.png" alt="Taula de resultats de SwissDock">
+        <figcaption>Figura 6: Taula de puntuacions d'afinitat obtinguda a SwissDock (Cluster 0).</figcaption>
+    </figure>
+
+    <p><strong>Pas 3: Unir-los i analitzar els enllaços a ChimeraX</strong><br>
+    Un cop acabat el càlcul, vaig descarregar els arxius resultants, els vaig obrir junts a ChimeraX i vaig executar aquestes ordres per pintar la proteïna, situar el fàrmac a l'interior del lloc actiu i detectar els ponts d'hidrogen (en groc):</p>
     <pre>cartoon protein
 color protein cornflowerblue
 show ~protein atoms
@@ -97,7 +141,7 @@ hbonds #1 reveal true color yellow
 view #1</pre>
 
     <h2>3. Resultats</h2>
-    <p>A la taula es mostren les puntuacions d'afinitat del millor resultat (<em>Cluster 0</em>, membre 1). Com més negatiu és el valor en kcal/mol, més forta és la unió:</p>
+    <p>A la taula següent es comparen les puntuacions d'afinitat de la conformació més estable (<em>Cluster 0</em>, membre 1). En <em>docking</em> molecular, com més negatiu és el valor en kcal/mol, més forta i estable és la unió:</p>
 
     <table>
         <tr>
@@ -121,15 +165,15 @@ view #1</pre>
     </table>
 
     <figure>
-        <img src="captura_chimera.png" alt="Unió de la teofil·lina al receptor 2RH1 a ChimeraX">
-        <figcaption>Figura 1: Visualització 3D a ChimeraX de la teofil·lina unida a l'interior de les hèlixs del receptor adrenèrgic beta-2 (2RH1), amb el pont d'hidrogen marcat en groc.</figcaption>
+        <img src="foto7_final.png" alt="Resultat final teofil·lina unida a la proteïna a ChimeraX">
+        <figcaption>Figura 7: Resultat final a ChimeraX amb la teofil·lina unida a l'interior de les hèlixs de la proteïna diana i el pont d'hidrogen marcat en groc.</figcaption>
     </figure>
 
     <h2>4. Conclusions</h2>
     <ul>
-        <li>El salbutamol (control) dona <strong>-7.43 kcal/mol</strong>, cosa que confirma que la zona d'unió triada a la proteïna funciona bé.</li>
-        <li>La teofil·lina (fàrmac natural) obté <strong>-6.76 kcal/mol</strong> (i un <em>AC Score</em> de <strong>-121.91</strong>), i a ChimeraX s'ha detectat <strong>1 pont d'hidrogen</strong> que estabilitza la unió. Això demostra que el fàrmac natural encaixa de forma estable a la proteïna de la bronquitis, amb una afinitat molt propera a la del medicament sintètic.</li>
-        <li>Tot i que a la simulació per ordinador encaixen bé, caldrien proves reals al laboratori per confirmar la seva eficàcia clínica en persones.</li>
+        <li>El <strong>salbutamol</strong> (fàrmac de referència) obté <strong>-7.43 kcal/mol</strong>, fet que confirma que la caixa de cerca definida a la proteïna reprodueix correctament el lloc d'unió fisiològic.</li>
+        <li>La <strong>teofil·lina</strong> (fàrmac natural) aconsegueix una energia d'unió de <strong>-6.76 kcal/mol</strong> i un <em>AC Score</em> de <strong>-121.91</strong>, formant a més <strong>1 pont d'hidrogen</strong> visible a ChimeraX amb els aminoàcids de la cavitat. Això demostra que el compost natural s'uneix de manera estable a la proteïna diana de la bronquitis, amb una afinitat molt propera a la del fàrmac sintètic.</li>
+        <li>Com a limitació de l'estudi, aquesta simulació per ordinador (<em>in silico</em>) demostra que les dues molècules encaixen bé a nivell estructural, però caldrien assajos experimentals al laboratori per confirmar la seva eficàcia real en pacients.</li>
     </ul>
 
 </body>
