@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudi de Docking Molecular - Bronquitis (ADRB2)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --secondary: #2563eb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #0f172a;
+            --code-text: #38bdf8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 auto 0.5rem;
+            max-width: 800px;
+            font-size: 2rem;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--secondary);
+            margin-top: 1.5rem;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-text);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: "Fira Code", Consolas, Monaco, monospace;
+            font-size: 0.95rem;
+        }
+
+        code.inline {
+            background-color: #e2e8f0;
+            color: #0f172a;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border);
+            padding: 0.85rem;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .pending {
+            background-color: #fef3c7;
+            color: #92400e;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .img-placeholder {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            color: var(--muted);
+            margin: 1.5rem 0;
+            background-color: #f8fafc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Estudi de <em>Docking</em> Molecular en la Bronquitis</h1>
+    <p>Avaluació de l'afinitat d'un fàrmac natural (teofil·lina) sobre el receptor adrenèrgic beta-2 humà (PDB: 2RH1)</p>
+</header>
+
+<main>
+    <!-- 1. INTRODUCCIÓ -->
+    <section id="introduccio">
+        <h2>1. Introducció i selecció de molècules</h2>
+        <p>
+            La <strong>bronquitis</strong> es caracteritza per la inflamació i l'estrenyiment de les vies respiratòries (broncoespasme), fet que dificulta el pas de l'aire cap als pulmons. Mitjançant una cerca bibliogràfica en bases de dades científiques (<em>Google Scholar</em>), es va identificar el <strong>receptor adrenèrgic beta-2 humà (<em>ADRB2</em>)</strong> com una de les dianes terapèutiques principals, ja que la seva activació promou la relaxació de la musculatura llisa bronquial i la broncodilatació.
+        </p>
+        <p>
+            Per avaluar alternatives terapèutiques d'origen natural mitjançant simulació computacional (<em>in silico</em>), es van seleccionar els elements següents:
+        </p>
+        <ul>
+            <li><strong>Proteïna diana:</strong> Receptor adrenèrgic beta-2 humà obtingut del <em>Protein Data Bank</em> amb el codi identificador <code class="inline">PDB: 2RH1</code> (estructura cristal·logràfica d'alta resolució).</li>
+            <li><strong>Fàrmac natural avaluat:</strong> <strong>Teofil·lina</strong> (PubChem CID: <code class="inline">2153</code>), un alcaloide natural del grup de les metilxantines present a les fulles del te (<em>Camellia sinensis</em>), amb activitat broncodilatadora i antiinflamatòria reconeguda.</li>
+            <li><strong>Control positiu (fàrmac de referència):</strong> <strong>Salbutamol</strong> (PubChem CID: <code class="inline">2083</code>), agonista sintètic de referència utilitzat habitualment a la clínica per a l'alleujament ràpid del broncoespasme.</li>
+        </ul>
+    </section>
+
+    <!-- 2. METODOLOGIA -->
+    <section id="metodologia">
+        <h2>2. Metodologia (Pas a pas)</h2>
+
+        <h3>Fase 1: Cerca i obtenció d'estructures 3D</h3>
+        <p>
+            Es va revisar literatura científica a <em>Google Scholar</em> per confirmar la diana implicada en la broncodilatació i es va descarregar la seva estructura tridimensional des del <em>RCSB Protein Data Bank</em> (<code class="inline">2RH1</code>). Paral·lelament, es van obtenir els identificadors lineals <strong>SMILES</strong> des de <em>PubChem</em>:
+        </p>
+        <ul>
+            <li><strong>Teofil·lina (fàrmac natural):</strong> <code class="inline">CN1C(=O)N(C)C(=O)C2NC=NC1=2</code></li>
+            <li><strong>Salbutamol (control positiu):</strong> <code class="inline">CC(C)(C)NCC(C1=CC(=C(C=C1)O)CO)O</code></li>
+        </ul>
+
+        <h3>Fase 2: Preparació i neteja estructural amb ordres a UCSF ChimeraX</h3>
+        <p>
+            Abans de realitzar l'acoblament, es va processar la proteïna diana a <strong>UCSF ChimeraX</strong> mitjançant la consola d'ordres per aïllar la cadena funcional i eliminar molècules auxiliars o dissolvents que poguessin interferir en el lloc d'unió:
+        </p>
+        <pre><code>open 2RH1
+delete ~/A
+delete solvent
+delete ligand
+addh</code></pre>
+        <p>
+            De manera paral·lela, es va verificar la geometria tridimensional del fàrmac natural mitjançant l'ordre <code class="inline">open pubchem:2153</code>.
+        </p>
+
+        <h3>Fase 3: Acoblament molecular (<em>Molecular Docking</em>) a SwissDock</h3>
+        <p>
+            El càlcul d'acoblament molecular es va dur a terme mitjançant el servidor <strong>SwissDock</strong> (algorisme <em>Attracting Cavities 2.0</em>), configurant els paràmetres següents:
+        </p>
+        <ul>
+            <li><strong>Receptor (<em>Target</em>):</strong> Cadena A de l'estructura <code class="inline">2RH1</code> prèviament depurada.</li>
+            <li><strong>Lligands:</strong> Teofil·lina (fàrmac natural) i salbutamol (control clínic), introduïts mitjançant els seus codis SMILES.</li>
+            <li><strong>Espai de cerca (<em>Search space</em>):</strong> Caixa cúbica centrada a la butxaca activa ortostèrica del receptor amb coordenades <code class="inline">X = -35, Y = 6, Z = 8</code> i dimensions de <code class="inline">20 × 20 × 20 Å</code>.</li>
+        </ul>
+
+        <h3>Fase 4: Anàlisi d'interaccions moleculars per ordres a ChimeraX</h3>
+        <p>
+            Un cop obtinguts els complexos acoblats de més afinitat (<code class="inline">Cluster 0</code>), es van exportar a <strong>UCSF ChimeraX</strong> per visualitzar el seu encaix espacial i identificar els enllaços no covalents (ponts d'hidrogen) mitjançant ordres:
+        </p>
+        <pre><code>cartoon protein
+color protein cornflowerblue
+show ~protein atoms
+style ~protein stick
+color ~protein byhetero
+hbonds ~protein reveal true color yellow
+view ~protein</code></pre>
+    </section>
+
+    <!-- 3. RESULTATS -->
+    <section id="resultats">
+        <h2>3. Resultats</h2>
+        <p>
+            Després d'executar les simulacions de <em>docking</em> molecular sota les mateixes condicions espacials, es van obtenir les puntuacions d'afinitat següents per a la conformació més estable (<code class="inline">Cluster 0</code>, membre <code class="inline">1</code>):
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Compost avaluat</th>
+                    <th>Tipus de fàrmac</th>
+                    <th><em>AC Score</em></th>
+                    <th><em>SwissParam Score</em> (&Delta;G)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Salbutamol</strong> (Control)</td>
+                    <td>Sintètic (referència)</td>
+                    <td>-5.26</td>
+                    <td class="highlight">-7.43 kcal/mol</td>
+                </tr>
+                <tr>
+                    <td><strong>Teofil·lina</strong> (Problema)</td>
+                    <td>Natural</td>
+                    <td><span class="pending">[PENDENT]</span></td>
+                    <td><span class="pending">[PENDENT] kcal/mol</span></td>
+                </tr>
+            </tbody>
+        </table>
+
